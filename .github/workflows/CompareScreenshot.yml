@@ -1,0 +1,27 @@
+name: CompareScreenshot
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prepare artifacts
+        run: |
+          mkdir -p screenshot-diff
+          printf 'POC-ROBORAZZI-DIFF %s\n' "$(date -u +%FT%TZ)" > screenshot-diff/fake_compare.png
+          printf '1\n' > NR
+      - name: Upload diff artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshot-diff
+          path: screenshot-diff/
+      - name: Upload PR artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr
+          path: NR
